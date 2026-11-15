@@ -11,6 +11,7 @@
   --gold:#D97B87;
   --pink:#D97B87;
   --line:rgba(22,21,18,0.18);
+  --red:#B7282E;
 }
 /* 年配の方にも読みやすいよう、基準の文字サイズを大きめ・コントラストを高めに設定 */
 *{box-sizing:border-box; margin:0; padding:0;}
@@ -448,6 +449,21 @@ h4[id], h4.jump-target{scroll-margin-top:140px;}
 @media (max-width:780px){
   .nenkanhouyou{padding:56px 18px 30px;}
   .nenkanhouyou-scroll{gap:24px;}
+}
+@media (max-width:600px){
+  .nenkanhouyou{overflow-x:visible;}
+  .nenkanhouyou-scroll{
+    flex-direction:column; align-items:stretch; justify-content:flex-start; gap:4px;
+  }
+  .v-title{
+    writing-mode:horizontal-tb; text-align:center; padding-left:0; padding-bottom:16px;
+    border-left:none; border-bottom:1px solid var(--line); margin-bottom:12px; align-self:auto;
+  }
+  .v-group{
+    writing-mode:horizontal-tb; display:flex; align-items:baseline; gap:4px;
+  }
+  .v-month, .v-name{writing-mode:horizontal-tb;}
+  .v-month-blank{visibility:hidden; width:3em; display:inline-block;}
 }
 
 /* ===== フッター ===== */
