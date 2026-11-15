@@ -387,8 +387,10 @@ section{padding:100px 24px;}
 .event-thumb svg{width:40px; height:40px; opacity:0.55;}
 .event-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
 @media (max-width:700px){
-  .event-card.with-thumb{grid-template-columns:26px 1fr; }
-  .event-thumb{grid-column:2; width:100%; height:220px; margin-top:10px;}
+  /* 携帯でもPCと同じく写真を本文の右に並べる（写真を小さくして本文幅を確保） */
+  .event-card{gap:12px;}
+  .event-card.with-thumb{grid-template-columns:18px 1fr 32vw;}
+  .event-thumb{width:32vw; height:32vw;}
 }
 .event-list .event-card:last-child{border-bottom:1px solid var(--line);}
 .event-card .dot{
@@ -463,7 +465,10 @@ h4[id], h4.jump-target{scroll-margin-top:140px;}
     writing-mode:horizontal-tb; display:flex; align-items:baseline; gap:4px;
   }
   .v-month, .v-name{writing-mode:horizontal-tb;}
-  .v-month-blank{visibility:hidden; width:3em; display:inline-block;}
+  /* 月の欄は幅を固定し、長い行事名でも縮んだり折り返したりしないようにする */
+  .v-month{flex:none; width:3.8em; white-space:nowrap; overflow:hidden;}
+  .v-month-blank{visibility:hidden;}
+  .v-name{flex:1; min-width:0;}
 }
 
 /* ===== フッター ===== */
