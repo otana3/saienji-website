@@ -256,17 +256,14 @@ section{padding:100px 24px;}
   font-family:"Noto Sans JP", sans-serif;
   font-size:0.72rem; letter-spacing:0.1em; color:var(--gold);
 }
+/* 写真は枠なしで表示（サイト全体） */
 .frame-photo{
   position:relative;
-  border:1px solid var(--line);
-  background:linear-gradient(160deg, var(--yellowgreen-soft), var(--bg-washi));
   aspect-ratio:3/4;
   display:flex; align-items:center; justify-content:center;
-  padding:14px;
 }
 .frame-photo .inner{
   width:100%; height:100%;
-  border:1px solid var(--gold);
   display:flex; align-items:center; justify-content:center;
   flex-direction:column; gap:10px;
   color:var(--moss);
@@ -725,10 +722,10 @@ footer{background:var(--moss-deep); color:var(--bg-washi); padding:56px 24px 30p
 .link-lines.toc{align-items:flex-start; width:fit-content; max-width:100%; margin:0 auto;}
 .toc-title{font-size:1.1rem; font-weight:700; letter-spacing:0.12em; color:var(--moss-deep); margin-bottom:4px;}
 .photo-fit{display:block; width:100%; height:auto;}
-.frame-photo.natural{aspect-ratio:auto; display:block; padding:14px;}
+.frame-photo.natural{aspect-ratio:auto; display:block;}
 .frame-photo.natural .inner{height:auto; display:block;}
 .frame-photo.natural .inner img{height:auto; object-fit:contain;}
-.frame-photo.same-h{aspect-ratio:auto; width:fit-content; max-width:100%; padding:10px;}
+.frame-photo.same-h{aspect-ratio:auto; width:fit-content; max-width:100%;}
 .frame-photo.same-h .inner{height:auto;}
 .frame-photo.same-h .inner img{width:auto; height:220px; max-width:100%; object-fit:cover;}
 .photo-caption{
