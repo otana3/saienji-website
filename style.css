@@ -375,22 +375,20 @@ section{padding:100px 24px;}
   display:grid; grid-template-columns:26px 1fr; gap:18px;
   padding:26px 0; border-top:1px solid var(--line);
 }
-.event-card.with-thumb{grid-template-columns:26px 1fr 200px;}
-.event-thumb{
-  width:200px; height:200px; align-self:start;
-  border:1px solid var(--line);
-  background:var(--bg-washi-soft);
-  display:flex; align-items:center; justify-content:center;
-  color:var(--moss);
-  overflow:hidden;
-}
+/* 行事写真：枠なし・天地を切らずに元の横長のまま表示 */
+.event-card.with-thumb{grid-template-columns:26px 1fr 320px;}
+.event-thumb{width:320px; align-self:start;}
 .event-thumb svg{width:40px; height:40px; opacity:0.55;}
-.event-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+.event-thumb img{width:100%; height:auto; display:block;}
+/* 紙芝居など本文中の写真も枠なし・元の比率で */
+.event-photo{max-width:420px; margin:14px 0 18px;}
+.event-photo img{width:100%; height:auto; display:block;}
 @media (max-width:700px){
-  /* 携帯でもPCと同じく写真を本文の右に並べる（写真を小さくして本文幅を確保） */
-  .event-card{gap:12px;}
-  .event-card.with-thumb{grid-template-columns:18px 1fr 32vw;}
-  .event-thumb{width:32vw; height:32vw;}
+  /* 携帯では写真を説明の下に、画面の横幅いっぱいで表示 */
+  .event-card.with-thumb{grid-template-columns:26px 1fr;}
+  /* section の左右余白(24px)ぶんだけ外へ広げる */
+  .event-thumb{grid-column:1 / -1; width:calc(100% + 48px); margin-left:-24px; margin-top:6px;}
+  .event-photo{max-width:none; width:calc(100% + 92px); margin-left:-68px;}
 }
 .event-list .event-card:last-child{border-bottom:1px solid var(--line);}
 .event-card .dot{
@@ -424,51 +422,30 @@ h4[id], h4.jump-target{scroll-margin-top:140px;}
   padding:6px 14px; border:1px solid var(--line); color:var(--moss-deep);
 }
 
-/* ===== 年間法要行事（縦書きカレンダー） ===== */
+/* ===== 年間法要行事（スマホ優先：PCも同じ横書き一覧） ===== */
 .nenkanhouyou{
   position:relative;
   background:var(--bg-washi-soft);
   border:1px solid var(--line);
-  padding:56px 30px 40px;
-  overflow-x:auto;
+  padding:40px 30px;
+  max-width:640px; margin:0 auto;
 }
-.nenkanhouyou-icon{position:absolute; top:22px; right:30px; width:44px; height:auto; color:var(--moss);}
-.nenkanhouyou-scroll{
-  display:flex; flex-direction:row-reverse; flex-wrap:wrap; align-items:flex-start;
-  justify-content:flex-end; gap:28px 22px; padding-top:10px;
-}
+.nenkanhouyou-scroll{display:flex; flex-direction:column; gap:4px;}
 .v-title{
-  writing-mode:vertical-rl; font-size:1.35rem; font-weight:900; letter-spacing:0.4em;
-  color:var(--moss-deep); padding-left:26px; border-left:1px solid var(--line); align-self:stretch;
+  font-size:1.35rem; font-weight:900; letter-spacing:0.4em; color:var(--moss-deep);
+  text-align:center; padding-bottom:16px; border-bottom:1px solid var(--line); margin-bottom:12px;
 }
-.v-group{writing-mode:vertical-rl;}
-.v-month{font-size:1.15rem; font-weight:700; letter-spacing:0.25em; color:var(--moss-deep);}
+.v-group{display:flex; align-items:baseline; gap:4px;}
+/* 文字は「ご先祖とともに」の 学ぶ・味わう リンクと同じ書体・大きさ・字間にそろえる */
+.v-month{font-size:1.05rem; font-weight:400; letter-spacing:0.05em; color:var(--moss-deep);}
+/* 月の欄は幅を固定し、長い行事名でも縮んだり折り返したりしないようにする */
+.v-month{flex:none; width:2.6em; white-space:nowrap; overflow:hidden;}
 .v-month-blank{visibility:hidden;}
-.v-name{font-size:1rem; font-weight:700; letter-spacing:0.14em; color:var(--ink);}
+.v-name{flex:1; min-width:0; font-size:1.05rem; font-weight:400; letter-spacing:0.05em;}
 .v-name{color:var(--moss-deep); transition:color .2s, background-color .2s;}
 .v-name:hover{color:#fff; background-color:var(--pink);}
-.v-line{writing-mode:vertical-rl; font-family:"Noto Sans JP", sans-serif; font-size:0.82rem; letter-spacing:0.04em; color:var(--ink);}
 @media (max-width:780px){
-  .nenkanhouyou{padding:56px 18px 30px;}
-  .nenkanhouyou-scroll{gap:24px;}
-}
-@media (max-width:600px){
-  .nenkanhouyou{overflow-x:visible;}
-  .nenkanhouyou-scroll{
-    flex-direction:column; align-items:stretch; justify-content:flex-start; gap:4px;
-  }
-  .v-title{
-    writing-mode:horizontal-tb; text-align:center; padding-left:0; padding-bottom:16px;
-    border-left:none; border-bottom:1px solid var(--line); margin-bottom:12px; align-self:auto;
-  }
-  .v-group{
-    writing-mode:horizontal-tb; display:flex; align-items:baseline; gap:4px;
-  }
-  .v-month, .v-name{writing-mode:horizontal-tb;}
-  /* 月の欄は幅を固定し、長い行事名でも縮んだり折り返したりしないようにする */
-  .v-month{flex:none; width:3.8em; white-space:nowrap; overflow:hidden;}
-  .v-month-blank{visibility:hidden;}
-  .v-name{flex:1; min-width:0;}
+  .nenkanhouyou{padding:36px 18px 30px;}
 }
 
 /* ===== フッター ===== */
@@ -740,9 +717,13 @@ footer{background:var(--moss-deep); color:var(--bg-washi); padding:56px 24px 30p
 }
 .sns-buttons a:hover{background:var(--moss-deep); color:#fff;}
 .text-link{border-bottom:1px solid var(--gold);}
+#asa, #shokei{scroll-margin-top:140px;}
 .sub-head{font-size:1.3rem; font-weight:700; letter-spacing:0.08em; color:var(--moss-deep);}
 .link-lines{display:flex; flex-direction:column; gap:10px; align-items:center; margin:36px 0 0; font-size:1.05rem;}
 .link-lines a{border-bottom:1px solid var(--gold); padding-bottom:2px; color:var(--moss-deep);}
+/* ページ内目次：リンクを頭揃えにし、ブロックごと中央に置く */
+.link-lines.toc{align-items:flex-start; width:fit-content; max-width:100%; margin:0 auto;}
+.toc-title{font-size:1.1rem; font-weight:700; letter-spacing:0.12em; color:var(--moss-deep); margin-bottom:4px;}
 .photo-fit{display:block; width:100%; height:auto;}
 .frame-photo.natural{aspect-ratio:auto; display:block; padding:14px;}
 .frame-photo.natural .inner{height:auto; display:block;}
